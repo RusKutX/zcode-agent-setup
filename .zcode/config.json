@@ -1,0 +1,89 @@
+{
+  "mcp": {
+    "servers": {
+      "sqlite": {
+        "command": "C:/Users/stalk/.local/bin/uv.exe",
+        "args": [
+          "run",
+          "--python",
+          "3.12",
+          "--with",
+          "mcp-sqlite-tool",
+          "--with",
+          "mcp<2",
+          "python",
+          "-c",
+          "from mcp_sqlite_tool.__main__ import run; run()"
+        ],
+        "timeoutMs": 60000
+      },
+      "playwright": {
+        "command": "C:/Users/stalk/AppData/Local/nodejs/node-v26.13.1-win-x64/node.exe",
+        "args": [
+          "C:/Users/stalk/AppData/Local/nodejs/node-v26.13.1-win-x64/node_modules/@playwright/mcp/cli.js",
+          "--headless",
+          "--browser",
+          "chromium"
+        ]
+      },
+      "clangd": {
+        "command": "C:/Users/stalk/AppData/Local/nodejs/node-v26.13.1-win-x64/node.exe",
+        "args": [
+          "C:/Users/stalk/.local/mcp/node_modules/@aeonsparx/clangd-mcp-server/dist/index.js"
+        ],
+        "env": {
+          "PROJECT_ROOT": "C:/ZCode",
+          "CLANGD_PATH": "C:/Users/stalk/.local/llvm/bin/clangd.exe",
+          "PATH": "C:/Users/stalk/.local/llvm/bin;C:/Windows/System32;C:/Windows"
+        },
+        "timeoutMs": 60000
+      }
+    }
+  },
+  "hooks": {
+    "enabled": true,
+    "events": {
+      "UserPromptSubmit": [
+        {
+          "hooks": [
+            {
+              "type": "process",
+              "command": "C:/Users/stalk/.local/bin/uv.exe",
+              "args": [
+                "run",
+                "--no-project",
+                "--python",
+                "3.12",
+                "python",
+                "${ZCODE_PROJECT_DIR}/.zcode/hooks/prompt_reminder.py"
+              ],
+              "timeoutMs": 10000,
+              "statusMessage": "Напоминание протокола запуска задачи"
+            }
+          ]
+        }
+      ],
+      "PostToolUse": [
+        {
+          "matcher": "Agent|Skill",
+          "hooks": [
+            {
+              "type": "process",
+              "command": "C:/Users/stalk/.local/bin/uv.exe",
+              "args": [
+                "run",
+                "--no-project",
+                "--python",
+                "3.12",
+                "python",
+                "${ZCODE_PROJECT_DIR}/.zcode/hooks/log_tool_use.py"
+              ],
+              "timeoutMs": 10000,
+              "statusMessage": "Журнал запусков в .tasks/agent-log.md"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
